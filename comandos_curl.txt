@@ -1,0 +1,41 @@
+# Ejecutar servidor
+uvicorn main:app --reload
+
+# Crear categoria
+curl -X POST "http://127.0.0.1:8000/categorias/" \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Informatica"}'
+
+# Crear tags
+curl -X POST "http://127.0.0.1:8000/tags/" \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Oferta"}'
+
+curl -X POST "http://127.0.0.1:8000/tags/" \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Nuevo"}'
+
+# Crear item con categoria y tags
+curl -X POST "http://127.0.0.1:8000/items/" \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Teclado mecanico","descripcion":"Teclado retroiluminado","precio":59.99,"en_stock":true,"categoria_id":1,"tag_ids":[1,2]}'
+
+# Listar items
+curl -X GET "http://127.0.0.1:8000/items/"
+
+# Ver detalle de item
+curl -X GET "http://127.0.0.1:8000/items/1"
+
+# Actualizar item
+curl -X PUT "http://127.0.0.1:8000/items/1" \
+  -H "Content-Type: application/json" \
+  -d '{"precio":49.99,"en_stock":false}'
+
+# Asociar una etiqueta a un item
+curl -X POST "http://127.0.0.1:8000/items/1/tags/1"
+
+# Quitar una etiqueta de un item
+curl -X DELETE "http://127.0.0.1:8000/items/1/tags/1"
+
+# Eliminar item
+curl -X DELETE "http://127.0.0.1:8000/items/1"
